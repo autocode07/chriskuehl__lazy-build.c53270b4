@@ -1,0 +1,11 @@
+*.egg-info
+*.py[co]
+/.cache
+/.coverage
+/.tox
+/.venv.touch
+/.venv.tox.touch
+/build
+/coverage-html
+/dist
+/venv
