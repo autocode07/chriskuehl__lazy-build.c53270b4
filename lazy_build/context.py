@@ -108,12 +108,6 @@ def package_artifact(conf):
 
 
 def extract_artifact(conf, artifact):
-    for output_path in conf.output:
-        if os.path.lexists(output_path):
-            if os.path.isdir(output_path) and not os.path.islink(output_path):
-                shutil.rmtree(output_path)
-            else:
-                os.remove(output_path)
 
     with tarfile.open(artifact, 'r:gz') as tf:
         tf.extractall()
