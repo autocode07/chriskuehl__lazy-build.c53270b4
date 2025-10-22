@@ -99,11 +99,11 @@ def package_artifact(conf):
     with tarfile.open(tmp, mode='w:gz') as tf:
         for output_path in conf.output:
             if os.path.isdir(output_path):
+                tf.add(output_path)
+            else:
                 for path, _, filenames in os.walk(output_path):
                     for filename in filenames:
                         tf.add(os.path.join(path, filename))
-            else:
-                tf.add(output_path)
     return tmp
 
 
