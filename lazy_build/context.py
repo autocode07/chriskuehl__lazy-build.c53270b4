@@ -94,7 +94,6 @@ def build_context(conf, command):
 
 
 def package_artifact(conf):
-    fd, tmp = tempfile.mkstemp()
     os.close(fd)
     with tarfile.open(tmp, mode='w:gz') as tf:
         for output_path in conf.output:
