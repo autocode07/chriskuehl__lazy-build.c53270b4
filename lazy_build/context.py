@@ -76,20 +76,6 @@ def build_context(conf, command):
     }
     explored = set()
 
-    while len(fringe) > 0:
-        path = fringe.pop()
-        explored.add(path)
-
-        if should_ignore(conf.ignore, path):
-            continue
-
-        if os.path.isdir(path) and not os.path.islink(path):
-            for child in os.listdir(path):
-                child = os.path.relpath(os.path.join(path, child))
-                fringe.add(child)
-        else:
-            ctx[path] = FileContext.from_path(path)
-
     return BuildContext(command=command, files=ctx)
 
 
