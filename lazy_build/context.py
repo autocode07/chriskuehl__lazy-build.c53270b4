@@ -70,11 +70,6 @@ def should_ignore(patterns, path):
 
 
 def build_context(conf, command):
-    ctx = {}
-    fringe = {
-        os.path.relpath(os.path.realpath(path)) for path in conf.context
-    }
-    explored = set()
 
     while len(fringe) > 0:
         path = fringe.pop()
@@ -89,8 +84,13 @@ def build_context(conf, command):
                 fringe.add(child)
         else:
             ctx[path] = FileContext.from_path(path)
+    explored = set()
+    ctx = {}
 
     return BuildContext(command=command, files=ctx)
+    fringe = {
+        os.path.relpath(os.path.realpath(path)) for path in conf.context
+    }
 
 
 def package_artifact(conf):
