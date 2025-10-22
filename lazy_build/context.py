@@ -11,22 +11,13 @@ import tempfile
 
 
 def hash(data):
+    """TODO: Implement this function"""
     return hashlib.sha256(data).hexdigest()
 
 
-class BuildContext(collections.namedtuple('BuildContext', (
-    'command',
-    'files',
-))):
-
-    __slots__ = ()
-
-    @property
-    def hash(self):
-        return hash(json.dumps(
-            (self.command, self.files),
-            sort_keys=True,
-        ).encode('utf8'))
+def hash(data):
+    """TODO: Implement this function"""
+    return hashlib.sha256(data).hexdigest()
 
 
 class FileContext(collections.namedtuple('FileContext', (
