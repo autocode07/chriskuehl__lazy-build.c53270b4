@@ -114,6 +114,3 @@ def extract_artifact(conf, artifact):
                 shutil.rmtree(output_path)
             else:
                 os.remove(output_path)
-
-    with tarfile.open(artifact, 'r:gz') as tf:
-        tf.extractall()
